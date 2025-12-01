@@ -3,60 +3,201 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="ShoreSquad - Rally your crew, track weather, and hit the next beach cleanup!">
-    <title>ShoreSquad - Beach Cleanup Made Social</title>
-    <link rel="stylesheet" href="C:\Users\23012197\Documents\Year 3\dev-c240\ShoreSquad\styles.css">
-    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <meta name="description" content="ShoreSquad - Rally your crew, track weather, and hit the next beach cleanup with our dope map app!">
+    <meta name="theme-color" content="#0077BE">
+    <meta name="author" content="ShoreSquad Team">
+    <title>ShoreSquad - Beach Cleanup Mobilization App</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- Leaflet Map Library -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
-    <header class="navbar">
-        <div class="container">
-            <h1 class="logo">🌊 ShoreSquad</h1>
-            <nav class="nav-menu">
-                <a href="#map">Map</a>
-                <a href="#events">Events</a>
-                <a href="#weather">Weather</a>
-                <a href="#crew">My Crew</a>
-            </nav>
-        </div>
+    <!-- Skip to Main Content Link (Accessibility) -->
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <!-- Header Navigation -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="container">
+                <div class="nav-brand">
+                    <h1 class="logo">
+                        <i class="fas fa-water"></i> ShoreSquad
+                    </h1>
+                </div>
+                <ul class="nav-menu" role="navigation" aria-label="Main Navigation">
+                    <li><a href="#home" class="nav-link">Home</a></li>
+                    <li><a href="#map" class="nav-link">Map</a></li>
+                    <li><a href="#weather" class="nav-link">Weather</a></li>
+                    <li><a href="#crew" class="nav-link">My Crew</a></li>
+                    <li><a href="#about" class="nav-link">About</a></li>
+                </ul>
+                <button class="menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </nav>
     </header>
 
-    <main>
-        <section class="hero">
+    <!-- Main Content -->
+    <main id="main-content">
+        <!-- Hero Section -->
+        <section id="home" class="hero">
             <div class="container">
-                <h2>Rally Your Crew. Clean Our Shores.</h2>
-                <p>Track weather, find cleanup events, and make ocean conservation social.</p>
-                <button class="cta-btn" aria-label="Start a new cleanup event">Get Started</button>
+                <div class="hero-content">
+                    <h2>Rally Your Crew. Clean the Beach.</h2>
+                    <p class="tagline">Track weather, organize cleanups, and make eco-action fun with your squad</p>
+                    <div class="hero-buttons">
+                        <button class="btn btn-primary" id="start-cleanup-btn">Start a Cleanup</button>
+                        <button class="btn btn-secondary" id="join-cleanup-btn">Join a Cleanup</button>
+                    </div>
+                </div>
             </div>
         </section>
 
-        <section id="map" class="map-section">
+        <!-- Map Section -->
+        <section id="map-section" class="map-section">
             <div class="container">
-                <h2>Find Cleanup Events Near You</h2>
-                <div id="map" class="map-container" role="region" aria-label="Interactive map of nearby beach cleanup events"></div>
+                <h2>Beach Cleanups Near You</h2>
+                <div class="map-container">
+                    <div id="map" role="application" aria-label="Interactive map of beach cleanups"></div>
+                    <div class="map-controls">
+                        <button id="location-btn" class="location-btn" aria-label="Find my location" title="Find my location">
+                            <i class="fas fa-location-dot"></i>
+                        </button>
+                        <button id="zoom-in-btn" class="zoom-btn" aria-label="Zoom in">
+                            <i class="fas fa-plus"></i>
+                        </button>
+                        <button id="zoom-out-btn" class="zoom-btn" aria-label="Zoom out">
+                            <i class="fas fa-minus"></i>
+                        </button>
+                    </div>
+                </div>
             </div>
         </section>
 
+        <!-- Weather Section -->
         <section id="weather" class="weather-section">
             <div class="container">
-                <h2>Weather Forecast</h2>
-                <div id="weather-widget" class="weather-widget"></div>
+                <h2>Check the Forecast</h2>
+                <div class="weather-grid" role="region" aria-label="Weather information">
+                    <div class="weather-card">
+                        <h3>Current Conditions</h3>
+                        <div id="current-weather" class="weather-display">
+                            <p>Enable location to see weather</p>
+                        </div>
+                    </div>
+                    <div class="weather-card">
+                        <h3>5-Day Forecast</h3>
+                        <div id="forecast-weather" class="forecast-grid">
+                            <!-- Populated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
             </div>
         </section>
 
-        <section id="events" class="events-section">
+        <!-- Crew Section -->
+        <section id="crew" class="crew-section">
             <div class="container">
-                <h2>Upcoming Cleanups</h2>
-                <div id="events-list" class="events-grid"></div>
+                <h2>Your Crew</h2>
+                <div class="crew-grid">
+                    <div class="crew-card">
+                        <h3>Active Crews</h3>
+                        <div id="crews-list" class="crews-list">
+                            <p class="placeholder">No crews yet. Start one to organize your squad!</p>
+                        </div>
+                        <button class="btn btn-primary" id="create-crew-btn">Create a Crew</button>
+                    </div>
+                    <div class="crew-card">
+                        <h3>Upcoming Events</h3>
+                        <div id="events-list" class="events-list">
+                            <p class="placeholder">No events scheduled yet</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Impact Section -->
+        <section id="impact" class="impact-section">
+            <div class="container">
+                <h2>ShoreSquad Impact</h2>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <i class="fas fa-users"></i>
+                        <h3>Squad Members</h3>
+                        <p class="stat-number" id="member-count">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-trash"></i>
+                        <h3>Beaches Cleaned</h3>
+                        <p class="stat-number" id="beaches-count">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-kg"></i>
+                        <h3>Waste Collected</h3>
+                        <p class="stat-number" id="waste-count">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-leaf"></i>
+                        <h3>CO₂ Offset</h3>
+                        <p class="stat-number" id="co2-count">0</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="about-section">
+            <div class="container">
+                <h2>About ShoreSquad</h2>
+                <p>ShoreSquad mobilizes young people to clean beaches by combining interactive mapping, real-time weather tracking, and social connectivity. We make eco-action fun, accessible, and rewarding for you and your crew.</p>
             </div>
         </section>
     </main>
 
-    <footer>
-        <p>&copy; 2025 ShoreSquad. Making beaches cleaner, one crew at a time. 🌍</p>
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 ShoreSquad. Making beaches cleaner, one crew at a time.</p>
+            <ul class="footer-links">
+                <li><a href="#privacy">Privacy Policy</a></li>
+                <li><a href="#terms">Terms of Service</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
     </footer>
 
-    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-    <script src="js/app.js"></script>
+    <!-- Modal for Create Cleanup -->
+    <div id="cleanup-modal" class="modal" role="dialog" aria-labelledby="modal-title" aria-hidden="true">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2 id="modal-title">Start a New Cleanup</h2>
+            <form id="cleanup-form">
+                <label for="beach-name">Beach Name</label>
+                <input type="text" id="beach-name" placeholder="Enter beach name" required>
+
+                <label for="cleanup-date">Date</label>
+                <input type="date" id="cleanup-date" required>
+
+                <label for="crew-size">Expected Crew Size</label>
+                <input type="number" id="crew-size" min="1" placeholder="Number of people" required>
+
+                <label for="cleanup-details">Details</label>
+                <textarea id="cleanup-details" placeholder="Any special instructions..." rows="4"></textarea>
+
+                <button type="submit" class="btn btn-primary">Create Cleanup</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast" role="status" aria-live="polite" aria-hidden="true"></div>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+    <script src="app.js"></script>
 </body>
 </html>
