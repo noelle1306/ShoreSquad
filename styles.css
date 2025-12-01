@@ -1,120 +1,220 @@
-:root {
-  --color-ocean: #177E89;
-  --color-sand: #F6EEC7;
-  --color-coral: #F97171;
-  --color-green: #3CAEA3;
-  --color-sky: #FFFFFF;
-  --color-slate: #263238;
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
-* {
-  box-sizing: border-box;
+:root {
+    --primary: #0066CC;
+    --secondary: #F4D03F;
+    --accent: #FF6B6B;
+    --dark: #2C3E50;
+    --light: #E8F8F5;
+    --white: #FFFFFF;
 }
 
 body {
-  font-family: 'Montserrat', Arial, sans-serif;
-  background: linear-gradient(180deg, var(--color-sky) 0%, var(--color-sand) 100%);
-  color: var(--color-slate);
-  margin: 0;
-  line-height: 1.6;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    color: var(--dark);
+    background-color: var(--light);
 }
 
-header {
-  background: var(--color-ocean);
-  color: var(--color-sky);
-  padding: 1rem;
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
 }
 
-header h1 {
-  margin: 0;
+/* Header & Navigation */
+.navbar {
+    background: var(--primary);
+    color: var(--white);
+    padding: 1rem 0;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    position: sticky;
+    top: 0;
+    z-index: 100;
 }
 
-nav ul {
-  list-style: none;
-  display: flex;
-  gap: 2em;
-  padding: 0;
-  margin: 0;
+.navbar .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
 }
 
-nav a {
-  color: var(--color-sky);
-  text-decoration: none;
-  font-weight: 600;
+.logo {
+    font-size: 1.8rem;
+    font-weight: bold;
 }
 
-nav a:focus, nav a:hover {
-  color: var(--color-coral);
-  outline: 2px dashed var(--color-coral);
+.nav-menu {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
 }
 
-main {
-  padding: 2rem;
+.nav-menu a {
+    color: var(--white);
+    text-decoration: none;
+    transition: color 0.3s ease;
 }
 
-section {
-  margin-bottom: 2rem;
-  background: var(--color-sky);
-  border-radius: 16px;
-  box-shadow: 0 2px 8px var(--color-sand);
-  padding: 1.5rem;
+.nav-menu a:hover {
+    color: var(--secondary);
 }
 
-#mapContainer {
-  min-height: 300px;
-  background: var(--color-ocean);
-  border-radius: 8px;
-  box-shadow: 0 1px 6px var(--color-slate);
-  margin-top: 1rem;
+/* Hero Section */
+.hero {
+    background: linear-gradient(135deg, var(--primary), var(--light));
+    padding: 4rem 0;
+    text-align: center;
 }
 
-button, input[type="submit"] {
-  background: var(--color-green);
-  color: var(--color-sky);
-  border: none;
-  padding: 0.75em 1.5em;
-  border-radius: 8px;
-  font-size: 1em;
-  cursor: pointer;
-  margin-top: 1em;
-  transition: background 0.2s;
+.hero h2 {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    color: var(--dark);
 }
 
-button:focus, input[type="submit"]:focus, button:hover, input[type="submit"]:hover {
-  background: var(--color-coral);
-  outline: 2px solid var(--color-coral);
+.hero p {
+    font-size: 1.2rem;
+    margin-bottom: 2rem;
+    color: var(--dark);
 }
 
-label {
-  display: block;
-  margin-top: 1em;
+/* CTA Button */
+.cta-btn {
+    background: var(--accent);
+    color: var(--white);
+    padding: 1rem 2rem;
+    border: none;
+    border-radius: 50px;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: transform 0.3s, box-shadow 0.3s;
 }
 
-input, select {
-  width: 100%;
-  padding: 0.5em;
-  margin-top: 0.5em;
-  border-radius: 4px;
-  border: 1px solid var(--color-sand);
+.cta-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(255, 107, 107, 0.4);
 }
 
+.cta-btn:focus {
+    outline: 2px solid var(--dark);
+    outline-offset: 2px;
+}
+
+/* Map Section */
+.map-section {
+    padding: 3rem 0;
+}
+
+.map-section h2 {
+    text-align: center;
+    margin-bottom: 2rem;
+    font-size: 2rem;
+}
+
+.map-container {
+    height: 500px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+}
+
+/* Weather Section */
+.weather-section {
+    background: var(--secondary);
+    padding: 3rem 0;
+    margin: 2rem 0;
+    border-radius: 10px;
+}
+
+.weather-section h2 {
+    text-align: center;
+    margin-bottom: 2rem;
+    color: var(--dark);
+}
+
+.weather-widget {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 2rem;
+}
+
+/* Events Section */
+.events-section {
+    padding: 3rem 0;
+}
+
+.events-section h2 {
+    text-align: center;
+    margin-bottom: 2rem;
+    font-size: 2rem;
+}
+
+.events-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 2rem;
+}
+
+.event-card {
+    background: var(--white);
+    border-radius: 8px;
+    padding: 1.5rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.event-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+}
+
+.event-card h3 {
+    color: var(--primary);
+    margin-bottom: 0.5rem;
+}
+
+.event-card p {
+    color: var(--dark);
+    margin-bottom: 1rem;
+}
+
+/* Footer */
 footer {
-  background: var(--color-ocean);
-  color: var(--color-sky);
-  text-align: center;
-  padding: 1rem 0;
-  font-size: 0.9em;
+    background: var(--dark);
+    color: var(--white);
+    text-align: center;
+    padding: 2rem 0;
+    margin-top: 3rem;
 }
 
-@media (max-width: 600px) {
-  main {
-    padding: 1rem;
-  }
-  section {
-    padding: 1rem;
-  }
-  nav ul {
-    flex-direction: column;
-    gap: 1em;
-  }
+/* Responsive Design */
+@media (max-width: 768px) {
+    .hero h2 {
+        font-size: 1.8rem;
+    }
+
+    .nav-menu {
+        gap: 1rem;
+        font-size: 0.9rem;
+    }
+
+    .map-container {
+        height: 350px;
+    }
+
+    .events-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation: none !important;
+        transition: none !important;
+    }
 }
