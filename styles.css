@@ -1,0 +1,120 @@
+:root {
+  --color-ocean: #177E89;
+  --color-sand: #F6EEC7;
+  --color-coral: #F97171;
+  --color-green: #3CAEA3;
+  --color-sky: #FFFFFF;
+  --color-slate: #263238;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Montserrat', Arial, sans-serif;
+  background: linear-gradient(180deg, var(--color-sky) 0%, var(--color-sand) 100%);
+  color: var(--color-slate);
+  margin: 0;
+  line-height: 1.6;
+}
+
+header {
+  background: var(--color-ocean);
+  color: var(--color-sky);
+  padding: 1rem;
+}
+
+header h1 {
+  margin: 0;
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 2em;
+  padding: 0;
+  margin: 0;
+}
+
+nav a {
+  color: var(--color-sky);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+nav a:focus, nav a:hover {
+  color: var(--color-coral);
+  outline: 2px dashed var(--color-coral);
+}
+
+main {
+  padding: 2rem;
+}
+
+section {
+  margin-bottom: 2rem;
+  background: var(--color-sky);
+  border-radius: 16px;
+  box-shadow: 0 2px 8px var(--color-sand);
+  padding: 1.5rem;
+}
+
+#mapContainer {
+  min-height: 300px;
+  background: var(--color-ocean);
+  border-radius: 8px;
+  box-shadow: 0 1px 6px var(--color-slate);
+  margin-top: 1rem;
+}
+
+button, input[type="submit"] {
+  background: var(--color-green);
+  color: var(--color-sky);
+  border: none;
+  padding: 0.75em 1.5em;
+  border-radius: 8px;
+  font-size: 1em;
+  cursor: pointer;
+  margin-top: 1em;
+  transition: background 0.2s;
+}
+
+button:focus, input[type="submit"]:focus, button:hover, input[type="submit"]:hover {
+  background: var(--color-coral);
+  outline: 2px solid var(--color-coral);
+}
+
+label {
+  display: block;
+  margin-top: 1em;
+}
+
+input, select {
+  width: 100%;
+  padding: 0.5em;
+  margin-top: 0.5em;
+  border-radius: 4px;
+  border: 1px solid var(--color-sand);
+}
+
+footer {
+  background: var(--color-ocean);
+  color: var(--color-sky);
+  text-align: center;
+  padding: 1rem 0;
+  font-size: 0.9em;
+}
+
+@media (max-width: 600px) {
+  main {
+    padding: 1rem;
+  }
+  section {
+    padding: 1rem;
+  }
+  nav ul {
+    flex-direction: column;
+    gap: 1em;
+  }
+}
