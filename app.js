@@ -1,77 +1,61 @@
-// ShoreSquad: Interactive Map & Weather
-document.addEventListener("DOMContentLoaded", () => {
-  // Animate intro section on load
-  document.getElementById("intro").style.opacity = 0;
-  setTimeout(() => {
-    document.getElementById("intro").style.transition = "opacity 1s";
-    document.getElementById("intro").style.opacity = 1;
-  }, 300);
+// ShoreSquad - Beach Cleanup App
+console.log('🌊 ShoreSquad App Loaded');
 
-  // Map: Placeholder, would be replaced by interactive map library (e.g. Leaflet.js)
-  const defaultBeaches = [
-    { name: "Sunny Beach", lat: 40.71, lng: -74.01 },
-    { name: "Wave Point", lat: 34.05, lng: -118.24 },
-    { name: "Green Cove", lat: 37.77, lng: -122.41 }
-  ];
-  const mapDiv = document.getElementById("mapContainer");
-  mapDiv.innerHTML = "<p>Loading map...</p>";
-  setTimeout(() => {
-    mapDiv.innerHTML = "🗺️ <strong>Beach cleanup spots will show here!</strong>";
-  }, 800);
+// Initialize Map
+function initMap() {
+    const map = L.map('map').setView([34.0522, -118.2437], 10); // LA coordinates
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '© OpenStreetMap contributors',
+        maxZoom: 19
+    }).addTo(map);
 
-  // Fill beach select
-  const beachSelect = document.getElementById("beach");
-  defaultBeaches.forEach(b => {
-    const opt = document.createElement("option");
-    opt.value = b.name;
-    opt.textContent = b.name;
-    beachSelect.appendChild(opt);
-  });
+    // Sample cleanup events
+    const events = [
+        { name: 'Santa Monica Cleanup', lat: 34.0195, lng: -118.4912 },
+        { name: 'Malibu Beach Clean', lat: 34.0282, lng: -118.6819 },
+        { name: 'Venice Beach Sweep', lat: 33.9850, lng: -118.4695 }
+    ];
 
-  // Simulated weather fetch (would use real API)
-  const weatherDiv = document.getElementById("weatherInfo");
-  weatherDiv.innerHTML = "<p>Loading weather forecast...</p>";
-  setTimeout(() => {
-    weatherDiv.innerHTML = `
-      <div>
-        <strong>Sunny Beach:</strong> 23°C, Clear ☀️<br/>
-        <strong>Wave Point:</strong> 20°C, Partly Cloudy 🌤️<br/>
-        <strong>Green Cove:</strong> 19°C, Windy 🌬️
-      </div>
-    `;
-  }, 1200);
+    events.forEach(event => {
+        L.marker([event.lat, event.lng])
+            .bindPopup(`<strong>${event.name}</strong>`)
+            .addTo(map);
+    });
+}
 
-  // Crew management (simplified)
-  const crewBtn = document.getElementById("joinCrewBtn");
-  crewBtn.addEventListener("click", () => {
-    alert("Crew joining coming soon!");
-  });
-
-  // Schedule cleanup form
-  document.getElementById("cleanupForm").addEventListener("submit", (e) => {
-    e.preventDefault();
-    const beach = beachSelect.value;
-    const date = document.getElementById("date").value;
-    if (beach && date) {
-      localStorage.setItem("scheduledCleanup", JSON.stringify({ beach, date }));
-      alert(`Cleanup scheduled at ${beach} on ${date}!`);
+// Fetch Weather Data
+async function fetchWeather() {
+    try {
+        // Placeholder for weather API integration
+        const weatherWidget = document.getElementById('weather-widget');
+        weatherWidget.innerHTML = '<p>Sunny ☀️ 72°F - Perfect for cleanup!</p>';
+    } catch (error) {
+        console.error('Weather fetch error:', error);
     }
-  });
+}
 
-  // Accessibility: keyboard navigation for map
-  mapDiv.addEventListener("keydown", (e) => {
-    if (e.key === "Enter") {
-      alert("Map keyboard action!");
-    }
-  });
+// Load Events
+function loadEvents() {
+    const eventsList = [
+        { name: 'Santa Monica Cleanup', date: 'Dec 15, 2025', crew: 12 },
+        { name: 'Malibu Beach Clean', date: 'Dec 22, 2025', crew: 8 },
+        { name: 'Venice Beach Sweep', date: 'Dec 29, 2025', crew: 15 }
+    ];
 
-  // Crews: load from localStorage
-  function renderCrews() {
-    const crews = JSON.parse(localStorage.getItem("crews") || "[]");
-    const list = document.getElementById("crewList");
-    list.innerHTML = crews.length
-      ? crews.map(c => `<div>${c.name} (${c.members} members)</div>`).join("")
-      : "<p>No crews yet.</p>";
-  }
-  renderCrews();
+    const eventsGrid = document.getElementById('events-list');
+    eventsGrid.innerHTML = eventsList.map(event => `
+        <div class="event-card">
+            <h3>${event.name}</h3>
+            <p>📅 ${event.date}</p>
+            <p>👥 ${event.crew} people joined</p>
+            <button class="cta-btn">Join Crew</button>
+        </div>
+    `).join('');
+}
+
+// Initialize App
+document.addEventListener('DOMContentLoaded', () => {
+    initMap();
+    fetchWeather();
+    loadEvents();
 });
